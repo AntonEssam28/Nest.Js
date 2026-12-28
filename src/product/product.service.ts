@@ -3,13 +3,13 @@ import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 
 @Injectable()
-export class ProductsService {
+export class ProductService {
   create(createProductDto: CreateProductDto) {
     return 'This action adds a new product';
   }
 
   findAll() {
-    return `This action returns all products`;
+    return `This action returns all product`;
   }
 
   findOne(id: number) {
