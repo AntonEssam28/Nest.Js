@@ -2,7 +2,7 @@ import { ArgumentsHost,Catch,ExceptionFilter,HttpException } from "@nestjs/commo
 import type {Response} from 'express'
 
 @Catch(HttpException)
-export class HttpExceptionFilter implements ExceptionFilter {
+export class GlobalExceptionFilter implements ExceptionFilter {
   catch(exception: HttpException, host: ArgumentsHost) {
     if(host.getType() === 'http'){
         const res = host.switchToHttp().getResponse<Response>();
