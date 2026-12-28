@@ -1,6 +1,9 @@
-import { Body, Controller, Get, ConflictException, Post, UseFilters } from '@nestjs/common';
+import { Body, Controller, Get, ConflictException, Post, UseFilters, UsePipes } from '@nestjs/common';
+import { z } from 'zod';
 import { BrandService } from './brand.service.js';
-import { GlobalExceptionFilter } from '../filter/http-exception.filter.js';
+import { GlobalExceptionFilter } from '../../common/filter/http-exception.filter.js';
+import { ZodValidationPipe } from '../../common/pipe/validation.pipe.js';
+import { brandSchema } from './brand.dto.js';
 
 @Controller('brand')
 export class BrandController {
@@ -8,6 +11,7 @@ export class BrandController {
 
   @Post()
   @UseFilters(GlobalExceptionFilter)
+  @UsePipes(new ZodValidationPipe(z.object(brandSchema)))
   create(@Body() { name, logo }: { name: string; logo: string }){
     if(name === 'nike'){
       throw new ConflictException('Brand already exists');
